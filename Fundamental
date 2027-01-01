@@ -103,3 +103,29 @@ Kafka supports publish-subscribe through topics and consumer groups.
 An important detail: consumers in the same group share partitions, whereas different consumer groups can independently
 consume the same records.
 
+5. What is event-driven architecture (EDA)?
+Event-driven architecture is a software architecture in which services communicate by publishing and consuming events.
+
+-An event represents something that has already happened.
+
+Examples:
+- OrderCreated
+- PaymentCompleted
+- InventoryReserved
+- UserRegistered
+- PaymentFailed
+
+Consider this sequence:
+
+Order Service(Creates an order)
+       |
+OrderCreated event
+       Kafka (Stores and distributes the event)
+       |
+Payment(Processes payment)  |  Inventory (Reserves stock) | Notification (Sends notification)
+
+Each service reacts to an event without needing the producer to call it directly.
+
+
+
+
