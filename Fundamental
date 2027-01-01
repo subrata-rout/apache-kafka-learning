@@ -314,3 +314,47 @@ RabbitMQ:
 
 Neither Kafka nor RabbitMQ is universally better. Their capabilities overlap, and the right choice depends
 on delivery requirements, replay needs, routing, throughput and operational constraints.
+
+10. When should you use Kafka?
+Consider Kafka when:
+1. Multiple independent services need the same business events.
+2. You need asynchronous communication.
+3. You need high-throughput event processing.
+4. You need to retain and replay events.
+5. You want to decouple producers from consumers.
+6. You are building event-driven microservices.
+7. You need to integrate multiple data systems.
+
+11. When should you NOT use Kafka?
+Avoid introducing Kafka simply because your application uses microservices.
+
+Examples:
+
+Scenario 1: Customer requests account details.
+Use REST because the customer needs an immediate response.
+
+Scenario 2: A small application has only one service and a simple background job.
+A lightweight background executor or simpler queue may be sufficient.
+
+Scenario 3: You need an immediate payment result before confirming an order.
+Use an appropriate synchronous payment interaction. Kafka may distribute the resulting payment event afterward.
+
+Scenario 4: Your application has a very simple notification requirement with low traffic and no need for event replay.
+A simpler messaging solution may be more appropriate.
+
+
+12. Important Kafka terminology — fundamentals revision
+
+Term	                      Meaning
+Producer	                  Publishes records
+Consumer	                  Reads records
+Broker	                      Kafka server
+Cluster     	              Group of Kafka brokers
+Topic	                      Named stream of records
+Partition	                  Ordered log within a topic
+Offset	                      Position of a record in a partition
+Event	                      Something that happened
+Consumer group	              Consumers sharing partition workloads
+Replication	                  Maintaining copies of partition data
+Event streaming	              Continuous publishing and processing of events
+Event-driven architecture	  Architecture where services react to events
