@@ -260,7 +260,7 @@ You don't need to replace REST with Kafka everywhere. A real microservices appli
 
   Your application needs to handle intermediate states such as PENDING, PROCESSING, CONFIRMED and FAILED.
 
-- uplicate message processing
+- Duplicate message processing
   A consumer may successfully process an event but crash before committing its offset.
 
   Kafka can deliver the same event again.
@@ -358,3 +358,25 @@ Consumer group	              Consumers sharing partition workloads
 Replication	                  Maintaining copies of partition data
 Event streaming	              Continuous publishing and processing of events
 Event-driven architecture	  Architecture where services react to events
+
+
+
+**** Questions
+
+1. Why not use REST instead of Kafka?
+2. Does Kafka guarantee that a message is processed only once?
+3. What happens if a consumer is down?
+4. How does Kafka prevent message loss?
+5. Can multiple services consume the same event?
+6. How do you handle duplicate payment events?
+7. Does Kafka guarantee ordering?
+8. Can Kafka replace a database?
+
+***** Scenario Questions
+
+1. Your Order Service directly calls Payment, Inventory and Notification services. Notification Service goes down.
+   What problem can this create?
+2. You publish OrderCreated to Kafka. Tomorrow, you introduce an Analytics Service. What is the advantage?
+3. A customer checks their current order status and expects an immediate response. Which is generally more suitable?
+4. Payment Service consumes PaymentRequested, processes the payment, but crashes before committing its offset.
+   What should your design account for?
