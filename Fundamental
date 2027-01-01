@@ -173,3 +173,121 @@ Real-world example:
 When a customer checks their order status, REST is a sensible choice because the customer needs an immediate response.
 gWhen an order is placed and multiple services need to react to it, Kafka can be a sensible choice.
 You don't need to replace REST with Kafka everywhere. A real microservices application often uses both.
+
+7. What are the advantages of Apache Kafka?
+
+- Loose coupling
+  The producer doesn't need to know which consumers are subscribed to its events.
+
+  For example, the Order Service publishes OrderCreated.
+
+  Tomorrow, you can introduce:
+  - Fraud Detection Service.
+  - Analytics Service.
+  - Customer Activity Service.
+  They can consume the existing event without requiring the Order Service to call each new service.
+
+- Scalability
+  Kafka distributes records across partitions.
+  Consumers can process different partitions in parallel.
+
+  For example, if a topic has six partitions, a consumer group can have up to six active consumers processing
+  those partitions concurrently.
+
+- High throughput
+  Kafka is designed to handle large volumes of records.
+  It uses efficient sequential log writes, batching and other optimisations to support high-throughput event streaming.
+
+- Durability
+  Kafka persists records to disk and supports replication across brokers.
+  If a broker fails, an eligible replica can take over as leader.
+  Actual durability depends on replication, acknowledgement and cluster configuration.
+
+- Message replay
+  One of Kafka's particularly useful features is the ability to read historical records again while they remain retained.
+
+  For example:
+  Suppose Analytics Service has a bug and incorrectly calculates order statistics.
+  After fixing the bug, you can reset its consumer group offset and replay historical events to rebuild the
+  calculations.
+  You don't necessarily need the producer to publish those events again.
+
+- Multiple independent consumers
+  Different consumer groups can read the same topic independently.
+
+  For example:
+  - Payment consumer group.
+  - Inventory consumer group.
+  - Analytics consumer group.
+  Each group maintains its own progress.
+
+- Fault tolerance
+  Kafka replicates partitions across brokers.
+
+  A cluster can continue operating through certain broker failures, depending on its configuration and the nature of
+  the failure.
+
+8. What are the disadvantages and trade-offs of Kafka?
+  This is where your interview answers become more mature.
+
+  An experienced backend developer shouldn't explain only why Kafka is good. You should also know when introducing
+  it is a bad decision.
+
+- Operational complexity
+  Kafka is a distributed system.
+
+  You need to manage:
+  - Brokers and cluster health.
+  - Replication.
+  - Partitions.
+  - Consumer groups.
+  - Storage and retention.
+  - Monitoring.
+  - Security.
+  For a small application, this might be unnecessary overhead.
+
+- Eventual consistency
+  In asynchronous communication, different services don't necessarily update their state simultaneously.
+
+  Example:
+  1. Order Service creates an order.
+  2. It publishes OrderCreated.
+  3. Inventory Service hasn't consumed the event yet.
+  4. Customer checks the order immediately.
+  The inventory status may still be pending.
+
+  This is an example of eventual consistency.
+
+  Your application needs to handle intermediate states such as PENDING, PROCESSING, CONFIRMED and FAILED.
+
+- uplicate message processing
+  A consumer may successfully process an event but crash before committing its offset.
+
+  Kafka can deliver the same event again.
+
+  For a payment workflow, this is dangerous if your application blindly initiates another charge.
+
+  You need:
+  - Idempotency keys.
+  - Unique event IDs.
+  - Database constraints.
+  - Safe retry mechanisms.
+
+- Ordering limitations
+  Kafka guarantees ordering within a partition, not across the entire topic.
+
+  If two events belong to different partitions, you cannot assume one will always be consumed before the other.
+
+  Partition-key design becomes important.
+
+- Debugging complexity
+  With synchronous REST communication, you can often trace a request through a direct call chain.
+
+  With Kafka, processing may happen seconds or minutes later across multiple services.
+  You need correlation IDs, structured logging, distributed tracing and monitoring.
+
+- Additional infrastructure and resource costs
+  Kafka requires storage, network, memory, CPU and operational management.
+
+  Retention policies also need to be planned because records aren't normally deleted simply because one consumer
+  has read them.
