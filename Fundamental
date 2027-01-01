@@ -143,3 +143,33 @@ Command :
 
 An event should generally be immutable: once PaymentCompleted has happened, you don't change that historical fact.
 If the payment is later refunded, publish another event, such as PaymentRefunded.
+
+6. Synchronous vs asynchronous communication
+
+Synchronous communication:
+The caller sends a request and waits for the response before proceeding.
+Ex:
+The Order Service waits for the Payment Service to respond.
+
+Characteristics:
+- Immediate request-response interaction.
+- Caller depends on the downstream response.
+- Easier to implement when an immediate result is required.
+- Slow downstream services can increase response time.
+
+Asynchronous communication:
+The sender publishes a message and doesn't need to wait for the consumer to finish processing it.
+Ex:
+The Order Service publishes an event. The consumer processes it independently.
+
+Characteristics:
+- Sender and consumer are decoupled in time.
+- Processing can happen in the background.
+- Consumers can scale independently.
+- Requires handling delayed processing, retries and failures.
+
+Real-world example:
+
+When a customer checks their order status, REST is a sensible choice because the customer needs an immediate response.
+gWhen an order is placed and multiple services need to react to it, Kafka can be a sensible choice.
+You don't need to replace REST with Kafka everywhere. A real microservices application often uses both.
