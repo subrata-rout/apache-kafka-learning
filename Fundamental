@@ -1,0 +1,7 @@
+1. What is Apache Kafka?
+Apache Kafka is a distributed event-streaming platform used to publish, store, and process streams of events
+in a reliable and scalable manner.
+
+In simpler words:
+Kafka allows different applications and microservices to exchange information asynchronously without requiring
+them to communicate directly with each other.
