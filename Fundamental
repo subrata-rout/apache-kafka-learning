@@ -291,3 +291,26 @@ You don't need to replace REST with Kafka everywhere. A real microservices appli
 
   Retention policies also need to be planned because records aren't normally deleted simply because one consumer
   has read them.
+
+9. Kafka vs REST vs RabbitMQ
+
+When would you choose each?
+REST:
+- Fetch customer details.
+- Check account balance.
+- Get order status.
+- Perform an operation requiring an immediate response.
+Kafka:
+- Distribute order events.
+- Stream payment events.
+- Feed analytics pipelines.
+- Support multiple independent consumers.
+- Retain and replay event history.
+RabbitMQ:
+- Background task processing.
+- Work queues.
+- Routing messages through exchanges.
+- Traditional broker-based delivery and acknowledgement workflows.
+
+Neither Kafka nor RabbitMQ is universally better. Their capabilities overlap, and the right choice depends
+on delivery requirements, replay needs, routing, throughput and operational constraints.
