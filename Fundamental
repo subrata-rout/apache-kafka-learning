@@ -5,3 +5,58 @@ in a reliable and scalable manner.
 In simpler words:
 Kafka allows different applications and microservices to exchange information asynchronously without requiring
 them to communicate directly with each other.
+
+For example, when a customer places an order in an e-commerce application:
+- Order Service creates an order.
+- Payment Service processes the payment.
+- Inventory Service reserves stock.
+- Notification Service sends an email.
+- Analytics Service records the order event.
+Instead of the Order Service directly calling every service, it can publish an OrderCreated event to Kafka.
+
+Other services can independently consume that event and perform their respective operations.
+
+Important: Kafka is not just a message queue. It is a distributed event log that stores records and allows consumers
+to read them independently.
+
+2. Why was Kafka introduced? What problem does it solve?
+
+Imagine you are developing an e-commerce application using Spring Boot microservices.
+
+Initially, you have:
+- Order Service
+- Payment Service
+- Inventory Service
+- Notification Service
+When an order is placed, the Order Service needs to communicate with all three services.
+
+Approach 1: Direct synchronous communication using REST
+The flow:
+1. Customer places an order.
+2. Order Service saves the order.
+3. Order Service calls Payment Service.
+4. Order Service calls Inventory Service.
+5. Order Service calls Notification Service.
+6. The response is returned to the customer.
+
+- What problems can occur?
+
+Problem 1: Tight coupling
+Order Service needs to know about the other services, their APIs and how to communicate with them.
+If you introduce another service, such as Analytics Service, you need to modify the integration.
+
+Problem 2: Dependency on service availability
+Suppose Notification Service is down.
+Even if the order and payment operations are working, the Order Service may experience failures or delays
+depending on how notification handling is implemented.
+
+Problem 3: Increased response time
+Suppose three downstream services take:
+- Payment: 300 ms
+- Inventory: 200 ms
+- Notification: 500 ms
+If calls happen sequentially, the downstream portion alone takes approximately 1,000 ms.
+
+Problem 4: Scalability
+As the number of services increases, the number of direct integrations increases. Managing retries,
+failures and dependencies becomes more difficult.This is where asynchronous messaging becomes useful.
