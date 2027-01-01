@@ -126,6 +126,20 @@ Payment(Processes payment)  |  Inventory (Reserves stock) | Notification (Sends 
 
 Each service reacts to an event without needing the producer to call it directly.
 
+**
+Event versus command
 
+Event :
+- Describes something that happened
+- PaymentCompleted
+- Past-tense business fact
+- Published for interested consumers
 
+Command :
+- Requests an action
+- ProcessPayment
+- Instruction
+- Directed to a responsible handler
 
+An event should generally be immutable: once PaymentCompleted has happened, you don't change that historical fact.
+If the payment is later refunded, publish another event, such as PaymentRefunded.
