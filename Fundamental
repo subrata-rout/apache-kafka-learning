@@ -60,3 +60,46 @@ If calls happen sequentially, the downstream portion alone takes approximately 1
 Problem 4: Scalability
 As the number of services increases, the number of direct integrations increases. Managing retries,
 failures and dependencies becomes more difficult.This is where asynchronous messaging becomes useful.
+
+
+3. How does Kafka solve this problem?
+Instead of directly calling every downstream service, the Order Service publishes an event to Kafka.
+
+The flow:
+1. Customer places an order.
+2. Order Service saves the order.
+3. Order Service publishes OrderCreated to Kafka.
+4. Payment Service consumes the event.
+5. Inventory Service consumes the event.
+6. Notification Service consumes the event.
+7. Each service processes the event independently.
+
+Now the Order Service doesn't need to know which services are consuming its event.
+
+If Analytics Service is introduced tomorrow, it can subscribe to the same event without requiring changes to the
+Order Service.
+
+This gives us three important benefits:
+- Loose coupling between services.
+- Asynchronous communication.
+- Independent scalability of consumers.
+One important distinction: publishing an event doesn't mean the payment, inventory and notification operations have
+already succeeded. Those operations happen independently and need their own failure handling.
+
+4. What is messaging?
+Messaging is a communication mechanism where one application sends information to another application through messages.
+
+There are two important messaging patterns.
+
+A. Point-to-point messaging
+One producer sends a message, and one consumer receives and processes it.
+Example: A background job queue where one worker handles a particular task.
+
+B. Publish-subscribe messaging
+A producer publishes an event, and multiple subscribers can independently receive it.
+Example: An order event consumed by payment, inventory and analytics systems.
+Kafka supports publish-subscribe through topics and consumer groups.
+
+An important detail: consumers in the same group share partitions, whereas different consumer groups can independently
+consume the same records.
+
